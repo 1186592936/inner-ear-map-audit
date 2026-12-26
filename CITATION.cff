@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite the associated manuscript and archived software release."
+title: "Mapping-aware representability and label-transfer benchmarking of single-cell foundation models in the inner ear"
+type: software
+version: 0.1.0
+date-released: 2026-12-26
+authors:
+  - name: "Inner-ear foundation-model benchmark contributors"
+repository-code: "https://github.com/1186592936/inner-ear-map-audit"
