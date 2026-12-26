@@ -71,9 +71,9 @@ jobs:
                       assert "obs" in h5 and "var" in h5 and "X" in h5
                       x_node = h5["X"]
                       if isinstance(x_node, h5py.Dataset):
-                          shape = list(x_node.shape)
+                          shape = [int(x) for x in x_node.shape]
                       else:
-                          shape = list(x_node.attrs["shape"])
+                          shape = [int(x) for x in x_node.attrs["shape"]]
                   digest = hashlib.sha256()
                   with target.open("rb") as handle:
                       for chunk in iter(lambda: handle.read(8 * 1024 * 1024), b""):
