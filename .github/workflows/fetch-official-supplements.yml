@@ -4,8 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       doi_suffix:
-        description: Article DOI suffix, for example s41467-025-66358-8
+        description: Article DOI suffix
         required: true
+        default: s41467-025-66358-8
         type: string
 
 permissions:
@@ -14,35 +15,79 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        workbook: [3, 4, 5, 6, 7, 8]
     steps:
-      - uses: actions/checkout@v4
-      - name: Download and validate official supplementary workbooks
+      - name: Download one official workbook until the publisher recovers
         shell: bash
+        env:
+          DOI_SUFFIX: ${{ inputs.doi_suffix }}
+          WORKBOOK: ${{ matrix.workbook }}
         run: |
           set -euo pipefail
           mkdir -p supplementary
-          doi="${{ inputs.doi_suffix }}"
-          encoded_doi="${doi/s41467-/s41467-}"
-          base="https://static-content.springer.com/esm/art%3A10.1038%2F${encoded_doi}/MediaObjects"
-          for i in 3 4 5 6 7 8; do
-            name="41467_2025_66358_MOESM${i}_ESM.xlsx"
-            curl --fail --location --retry 8 --retry-all-errors \
-              --connect-timeout 30 --max-time 600 \
-              --output "supplementary/${name}" "${base}/${name}"
+          name="41467_2025_66358_MOESM${WORKBOOK}_ESM.xlsx"
+          url="https://static-content.springer.com/esm/art%3A10.1038%2F${DOI_SUFFIX}/MediaObjects/${name}"
+          for attempt in $(seq 1 240); do
+            rm -f "supplementary/${name}" "supplementary/${name}.part"
+            echo "Attempt ${attempt} for ${name} at $(date -u +%FT%TZ)"
+            if curl --fail --location --silent --show-error \
+              --connect-timeout 30 --max-time 1800 \
+              --output "supplementary/${name}.part" "${url}"; then
+              python - "supplementary/${name}.part" "supplementary/${name}" <<'PY'
+          from pathlib import Path
+          import sys, zipfile
+          source, target = map(Path, sys.argv[1:])
+          assert zipfile.is_zipfile(source), "response is not an XLSX zip"
+          with zipfile.ZipFile(source) as archive:
+              assert archive.testzip() is None, "XLSX CRC failure"
+          source.replace(target)
+          PY
+              echo "Validated ${name} at $(date -u +%FT%TZ)"
+              exit 0
+            fi
+            sleep 60
           done
+          echo "Publisher did not recover within the retry budget" >&2
+          exit 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: official-workbook-${{ matrix.workbook }}
+          path: supplementary/*.xlsx
+          retention-days: 30
+
+  collect:
+    needs: fetch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: official-workbook-*
+          path: supplementary
+          merge-multiple: true
+      - name: Validate all six workbooks and create a frozen manifest
+        shell: bash
+        run: |
+          set -euo pipefail
           python - <<'PY'
           from pathlib import Path
           import hashlib, json, zipfile
           out = []
           for path in sorted(Path("supplementary").glob("*.xlsx")):
               assert zipfile.is_zipfile(path), f"not a valid xlsx: {path}"
-              with zipfile.ZipFile(path) as zf:
-                  bad = zf.testzip()
+              with zipfile.ZipFile(path) as archive:
+                  bad = archive.testzip()
                   assert bad is None, f"corrupt member {bad} in {path}"
+              digest = hashlib.sha256()
+              with path.open("rb") as handle:
+                  for chunk in iter(lambda: handle.read(8 * 1024 * 1024), b""):
+                      digest.update(chunk)
               out.append({
                   "file": path.name,
                   "bytes": path.stat().st_size,
-                  "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                  "sha256": digest.hexdigest(),
               })
           assert len(out) == 6, out
           Path("supplementary/manifest.json").write_text(
@@ -52,6 +97,6 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: official-supplements-${{ inputs.doi_suffix }}
+          name: official-supplements-complete
           path: supplementary
           retention-days: 30
