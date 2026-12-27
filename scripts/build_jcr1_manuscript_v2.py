@@ -316,9 +316,9 @@ def build():
         "and splits, changing only mapping or tokenized input changed performance in a model- and readout-specific "
         "way, with greater scGPT KNN sensitivity but no monotonic rule based on coverage. Transfer between "
         "human tissue and organoid domains was strongly directional. Native-context full-parameter training, rather "
-        "than short-context extrapolation, yielded balanced accuracies of 91.70% for Geneformer across four seeds with 4,096-token "
+        "than short-context extrapolation, yielded balanced accuracies of 92.16% for Geneformer across five seeds with 4,096-token "
         "context and 86.79% for scGPT with 1,200-token context. Paired comparisons showed a stable gain from full "
-        "adaptation for scGPT (+4.59 percentage points) but not consistently for Geneformer (+0.61, sign inconsistent). A global invisible-expression "
+        "mean adaptation gain for scGPT (+4.59 percentage points) and Geneformer (+1.09), with larger between-seed variance for Geneformer. A global invisible-expression "
         "fraction was not a calibrated predictor of individual prediction errors, and strict single-orthologue mapping "
         "preferentially depleted maturation, developmental-transcription-factor and synapse/ion-channel modules even "
         "though global hair-cell loss was modest. In an independent author-labelled adult human utricle cohort, "
@@ -679,7 +679,7 @@ def build():
         "from 20 stratified splits; points and error bars are mean ± s.d. of balanced accuracy. Native input ceilings "
         "were 4,096 tokens for Geneformer-V2-104M and 1,200 tokens for scGPT whole-human. (b) Paired difference between "
         "full-parameter adaptation and a frozen-embedding head on the same fresh outer splits for each model "
-        "(GF200–203 currently available and sc100–104 complete); values are percentage points. (c) Direct balanced accuracy of native-context "
+        "(GF200–204 and sc100–104 complete); values are percentage points. (c) Direct balanced accuracy of native-context "
         "full-parameter training: bars show mean ± s.d. and points show the three computational seeds. Source data "
         "are provided.",
     )
@@ -687,7 +687,7 @@ def build():
         doc,
         "Second, we trained the full Geneformer and scGPT encoders plus classification heads with their native "
         "context ceilings rather than a short-context proxy. Geneformer used up to 4,096 tokens and achieved mean "
-        "balanced accuracy 91.70% (s.d. 4.03%; range 85.77–94.31%) across the first four fresh outer splits. scGPT used up to "
+        "balanced accuracy 92.16% (s.d. 3.64%; range 85.77–94.31%) across five fresh outer splits. scGPT used up to "
         "1,200 tokens and achieved 86.79% across five complete seeds (s.d. 2.00%; range 84.16–88.96%) (Figure 4c; Table 2). These values are direct "
         "results for the specified weights, input construction, learning rates, three-epoch training and sample size. "
         "They are not extrapolations from earlier short-context experiments."
@@ -696,8 +696,8 @@ def build():
         doc,
         "Third, comparing full adaptation with the frozen head on exactly the same outer splits showed that the "
         "adaptation-depth effect was model-dependent. scGPT improved in all five splits, with mean paired gain 4.59 "
-        "percentage points (range 2.93–7.11). Geneformer changed by +0.61 points on average across four seeds (range −4.22 to +3.14), "
-        "with three positive and one negative paired contrast (Figure 4b). Thus, native full-parameter adaptation released additional "
+        "percentage points (range 2.93–7.11). Geneformer changed by +1.09 points on average across five seeds (range −4.22 to +3.14), "
+        "with four positive and one negative paired contrast (Figure 4b). Thus, native full-parameter adaptation released additional "
         "information for scGPT in this task, whereas Geneformer's frozen native representation was already sufficiently "
         "expressive that full updates did not provide a reliable mean benefit."
     )
@@ -1087,8 +1087,8 @@ def build():
     )
     para(
         doc,
-        "Each random seed defined a stratified 70/30 outer split. Geneformer used fresh outer seeds 200, 201 and 202 "
-        "with 4,096-token context; scGPT used fresh seeds 100, 101 and 102 with 1,200-token context. The outer test "
+        "Each random seed defined a stratified 70/30 outer split. Geneformer used fresh outer seeds 200–204 "
+        "with 4,096-token context; scGPT used fresh seeds 100–104 with 1,200-token context. The outer test "
         "cells were evaluated only after three epochs. Because earlier exploratory work had inspected the data object, "
         "these partitions reduce direct reuse of the earlier short-context partitions but do not constitute a fully "
         "prospective external cohort."
@@ -1098,8 +1098,8 @@ def build():
         "Table 2. Native-context full-parameter adaptation and matched frozen heads.",
         ["Model / context", "Seeds", "Frozen-head BA (%)", "Full-model BA (%)", "Paired full − head (pp)", "Full accuracy / macro-F1 (%)"],
         [
-            ("Geneformer-V2-104M / 4,096", "200–203", "91.09", "91.70 ± 4.03", "+0.61 (−4.22 to +3.14)", "91.14 / 91.17"),
-            ("scGPT whole-human / 1,200", "100–104", "82.20", "86.79 ± 2.00", "+4.59 (+2.93 to +7.11)", "87.76 / 87.12"),
+            ("Geneformer-V2-104M / 4,096", "200–204", "91.07", "92.16 ± 3.64", "+1.09 (−4.22 to +3.14)", "92.34 / 92.36"),
+            ("scGPT whole-human / 1,200", "100–104", "82.20", "86.79 ± 2.00", "+4.59 (+2.93 to +7.11)", "87.90 / 87.56"),
         ],
         widths=[4.0, 2.0, 2.7, 2.8, 3.3, 3.3],
         font_size=8.2,

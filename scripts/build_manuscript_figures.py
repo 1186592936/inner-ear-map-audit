@@ -363,10 +363,8 @@ def figure4():
     ax.axhline(0, color=NAVY, lw=0.8)
     ax.set_xticks(
         x,
-        [f"{'GF' if m=='geneformer' else 'sc'}{s}" for m, s in zip(paired.model, paired.seed)],
-        rotation=25,
-        ha="right",
-        rotation_mode="anchor",
+        [f"{'GF' if m=='geneformer' else 'sc'}\n{s}" for m, s in zip(paired.model, paired.seed)],
+        fontsize=5.5,
     )
     ax.set_ylabel("Full model − frozen head (pp)")
     ax.set_title("Paired adaptation effect")
