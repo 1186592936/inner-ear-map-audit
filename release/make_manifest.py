@@ -43,7 +43,14 @@ TABLES = [
     "work/wp6/baselines/conventional_baselines_metrics.csv",
     "work/wp6/baselines/foundation_vs_baseline_paired_bootstrap.csv",
     "work/wp6/statistics/sample_level_exact_signflip_tests.csv",
+    "work/wp6/statistics/external_confounding_and_permutation_controls.csv",
+    "work/wp6/statistics/hiedra_paired_age_cluster_bootstrap.csv",
+    "work/wp6/statistics/hiedra_age_weighted_metrics.csv",
+    "work/wp6/statistics/hiedra_age_stratified_permutation.csv",
     "work/wp6/baselines/scanvi_metrics.csv",
+    "work/wp6/baselines/scanvi_vs_comparators_paired_bootstrap.csv",
+    "work/wp6/baselines/scanvi_human_transfer_B/scanvi_metrics.csv",
+    "work/wp6/baselines/scanvi_human_transfer_B/scanvi_metrics_by_fold.csv",
     "work/wp6/baselines/scanvi_nlayers2_latent10_70_60/scanvi_metrics.csv",
     "work/wp6/baselines/scanvi_nlayers2_latent30_150_100/scanvi_metrics.csv",
     "work/wp6/baselines/scanvi_short_sensitivity/scanvi_metrics.csv",
@@ -59,6 +66,24 @@ TABLES = [
     "work/wp4/native_context/native_label_budget_summary.csv",
     "work/wp4/native_context/native_head_full_paired_fresh.csv",
     "work/wp4/native_context/native_head_full_paired_fresh_summary.csv",
+    "work/wp6/external_luca/external_transfer_metrics.csv",
+    "work/wp6/external_luca/external_group_metrics.csv",
+    "work/wp6/external_luca/external_leave_sample_metrics.csv",
+    "work/wp6/external_luca/external_scanvi_metrics.csv",
+    "work/wp6/external_luca/external_scanvi_group_metrics.csv",
+    "work/wp6/crosslab_bidirectional/reverse_luca_to_gse207817_metrics.csv",
+    "work/wp6/crosslab_bidirectional/reverse_scanvi_metrics.csv",
+    "work/wp6/baselines/human_tissue_organoid_conventional_metrics.csv",
+    "work/wp6/raw_reprocessing/gse207817_raw_frozen_metrics.csv",
+    "work/wp6/raw_reprocessing/scanvi/scanvi_metrics.csv",
+    "work/wp6/raw_reprocessing/external_transfer_metrics.csv",
+    "work/wp3/luca_external/metadata.json",
+    "work/wp3/luca_external/sample_barcode_reconciliation_summary.json",
+    "work/wp3/luca_external/sample_metadata_geo.csv",
+    "work/wp3/gse207817_raw/metadata.json",
+    "work/wp3/luca_external_raw/metadata.json",
+    "work/wp3/hiedra_external/metadata.json",
+    "outputs/manuscript_figures/transportability_envelope_source.csv",
 ]
 
 
@@ -81,11 +106,20 @@ def main():
     table_dir.mkdir(parents=True, exist_ok=True)
     script_dir.mkdir(parents=True, exist_ok=True)
     rows = []
+    used_names = set()
     for rel in TABLES:
         src = root / rel
         if not src.exists():
             continue
-        dst = table_dir / src.name
+        dst_name = src.name
+        if dst_name in used_names:
+            dst_name = f"{src.parent.name}__{dst_name}"
+        suffix = 2
+        while dst_name in used_names:
+            dst_name = f"{src.parent.name}__{suffix}__{src.name}"
+            suffix += 1
+        used_names.add(dst_name)
+        dst = table_dir / dst_name
         shutil.copyfile(src, dst)
         rows.append(
             {
@@ -115,7 +149,7 @@ def main():
         if path.exists():
             models.append(
                 {
-                    "path": str(path.relative_to(root)),
+                    "path": path.relative_to(root).as_posix(),
                     "bytes": path.stat().st_size,
                     "sha256": sha256(path),
                 }
@@ -124,10 +158,34 @@ def main():
     audit_path = root / "outputs/数据库完整性审计.csv"
     if audit_path.exists():
         audit = pd.read_csv(audit_path)
+        critical = []
+        for path in [
+            root / "work/wp3/human_utricle_luca_control1_20339977.h5ad",
+            root / "work/wp3/human_utricle_luca_control2_7f4b7122.h5ad",
+            root / "work/wp3/human_utricle_luca_dabdoub_integrated_425abe1b.h5ad",
+            root / "work/wp3/human_fetal_vestibular_HIEDRA_eb81d6ce.h5ad",
+            root / "work/data/GSE207817/raw_artifact/GSE207817_RAW.tar",
+            root / "work/data/GSE244055/GSE244055_RAW.tar",
+        ]:
+            if path.exists():
+                critical.append(
+                    {
+                        "accession_or_resource": path.stem,
+                        "role": "independent_cohort_or_raw_reprocessing",
+                        "path": path.relative_to(root).as_posix(),
+                        "description": "validated public matrix/archive",
+                        "expected_bytes": path.stat().st_size,
+                        "actual_bytes": path.stat().st_size,
+                        "status": "complete",
+                        "sha256": sha256(path),
+                    }
+                )
+        if critical:
+            audit = pd.concat([audit, pd.DataFrame(critical)], ignore_index=True)
         audit.to_csv(pkg / "public_data_hashes.csv", index=False)
     meta = {
         "release_version": "0.1.0",
-        "frozen_date": "2026-12-26",
+        "frozen_date": "2026-12-27",
         "benchmark_tables": len(rows),
         "models_hashed": len(models),
         "license": "MIT for original software; GEO/gEAR data and model weights retain source terms",

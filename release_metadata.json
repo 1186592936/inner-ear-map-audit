@@ -1,0 +1,7 @@
+{
+  "release_version": "0.1.0",
+  "frozen_date": "2026-12-27",
+  "benchmark_tables": 51,
+  "models_hashed": 7,
+  "license": "MIT for original software; GEO/gEAR data and model weights retain source terms"
+}

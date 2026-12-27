@@ -23,8 +23,13 @@ The command writes:
 - `conventional_baseline_metrics.csv`: PCA/HVG, marker-score and KNN controls;
 - `foundation_vs_baseline_paired.csv`: paired cell-level uncertainty intervals;
 - `sample_level_exact_signflip_tests.csv`: sample-level paired robustness tests;
+- `external_confounding_and_permutation_controls.csv`: within-condition label permutations and class-balanced fixed-prediction controls;
 - `scanvi_primary_metrics.csv`: long-budget scANVI reference-mapping baseline;
 - `controlled_mapping_intervention_summary.csv` and paired deltas: fixed-weight input-layer mapping and tokenization interventions;
+- `independent_adult_utricle_external_transfer.csv`, `independent_adult_utricle_leave_sample.csv`: independent Luca/Dabdoub adult validation;
+- `independent_fetal_vestibular_external_transfer.csv`: independent HIEDRA fetal vestibular validation;
+- `reverse_crosslab_transfer.csv`: reverse Luca-to-GSE207817 transportability;
+- `transportability_envelope.csv`: cross-domain ranking summary;
 - `module_summary.csv`: biological module and biotype retention;
 - `risk_summary.csv`: risk-score calibration results;
 - `audit_report.md`: human-readable report.

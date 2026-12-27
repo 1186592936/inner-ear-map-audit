@@ -42,8 +42,14 @@ def main():
         (root / "work/wp6/baselines/foundation_vs_baseline_paired_bootstrap.csv", "foundation_vs_baseline_paired.csv"),
         (root / "work/wp6/statistics/sample_level_exact_signflip_tests.csv", "sample_level_exact_signflip_tests.csv"),
         (root / "work/wp6/baselines/scanvi_metrics.csv", "scanvi_primary_metrics.csv"),
+        (root / "work/wp6/baselines/scanvi_vs_comparators_paired_bootstrap.csv", "scanvi_vs_comparators_paired.csv"),
         (root / "work/wp6/controlled/controlled_intervention_summary.csv", "controlled_mapping_intervention_summary.csv"),
         (root / "work/wp6/controlled/controlled_intervention_paired_seed_deltas.csv", "controlled_mapping_intervention_paired_deltas.csv"),
+        (root / "work/wp6/external_luca/external_transfer_metrics.csv", "independent_adult_utricle_external_transfer.csv"),
+        (root / "work/wp6/external_luca/external_leave_sample_metrics.csv", "independent_adult_utricle_leave_sample.csv"),
+        (root / "work/wp6/external_hiedra/external_transfer_metrics.csv", "independent_fetal_vestibular_external_transfer.csv"),
+        (root / "work/wp6/crosslab_bidirectional/reverse_luca_to_gse207817_metrics.csv", "reverse_crosslab_transfer.csv"),
+        (root / "outputs/manuscript_figures/transportability_envelope_source.csv", "transportability_envelope.csv"),
     ]
     risk_signals = [
         (root / "work/wp6/risk_score/composite_risk_validation_metrics.csv", "composite_risk_validation_metrics.csv"),
