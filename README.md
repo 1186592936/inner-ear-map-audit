@@ -32,6 +32,9 @@ The command writes:
 - `transportability_envelope.csv`: cross-domain ranking summary;
 - `module_summary.csv`: biological module and biotype retention;
 - `risk_summary.csv`: risk-score calibration results;
+- `official_sample_metadata.csv` and `donor_proxy_cluster_registry.csv`: audited de-identified Luca/Dabdoub specimen attributes and operational donor proxies;
+- `fixed_transfer_donor_cluster_bootstrap.csv` and `leave_one_donor_proxy_out_cluster_bootstrap.csv`: donor-cluster uncertainty and held-out biological-unit results;
+- `matched_pretraining_ablation_summary.csv`, `matched_pretraining_paired_contrasts.csv`, `label_permutation_controls.csv` and `matched_pretraining_embedding_geometry_summary.csv`: complete three-arm matched miniature pretraining mechanism analysis;
 - `audit_report.md`: human-readable report.
 
 ## Inputs
@@ -40,7 +43,7 @@ The report generator reads frozen analysis tables under `work/wp1`, `work/wp6`, 
 
 ## Output semantics
 
-The tool reports mapping-resource-dependent visibility and supervised label-transfer performance. It does not emit a universal “usable” or “unusable” decision. Cells are prediction units, samples or donors are biological units, and seeds are computational repeats. Fixed-weight input perturbations are interpreted as sensitivity to input construction, not as the causal effect of pretraining.
+The tool reports mapping-resource-dependent visibility and supervised label-transfer performance. It does not emit a universal “usable” or “unusable” decision. Cells are prediction units, samples or donors are biological units, and seeds are computational repeats. Fixed-weight input perturbations are interpreted as sensitivity to input construction. The separate matched three-arm miniature experiment is a mechanism-controlled pretraining ablation; it is not a causal decomposition of Geneformer or scGPT pretraining.
 
 ## Data and third-party terms
 
@@ -48,4 +51,4 @@ Original software is MIT licensed. GEO/gEAR datasets and Geneformer/scGPT checkp
 
 ## Archival release
 
-Run `release/make_manifest.py` to regenerate SHA-256 manifests. The public repository is <https://github.com/1186592936/inner-ear-map-audit> and the archived v0.1.0 software release is available at <https://doi.org/10.5281/zenodo.25692987>.
+Run `release/make_manifest.py` to regenerate SHA-256 manifests. The public repository is <https://github.com/1186592936/inner-ear-map-audit>. The v0.1.1 release is archived at <https://doi.org/10.5281/zenodo.25696669>; the concept DOI <https://doi.org/10.5281/zenodo.25692986> resolves to the latest version. The earlier v0.1.0 record remains available at <https://doi.org/10.5281/zenodo.25692987> and is not silently overwritten.

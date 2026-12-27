@@ -178,8 +178,8 @@ def main():
                     **metrics(external_y[mask], test_pred[mask]),
                 }
             )
-        # Condition-held-out sensitivity within Luca. These are not donor-held-out
-        # until an independent donor identifier is reconciled from the supplement.
+        # Condition-held-out sensitivity within Luca. This is distinct from the
+        # leave-one-donor-proxy-out analysis below.
         for held in sorted(np.unique(groups)):
             train = groups != held
             test = groups == held
@@ -245,15 +245,19 @@ def main():
         "hvg_n": len(selected_genes),
         "target_labels_used_for_fitting": False,
         "donor_claim_boundary": (
-            "gEAR integrated obs exposes group (Time0/Control/Treated) but no "
-            "independent donor ID. The main external transfer uses no target "
-            "labels for fitting; within-target group-held-out results are "
-            "condition-held-out sensitivity only."
+            "The main external transfer uses no target labels for fitting. "
+            "The official supplement, transparent peer-review file and GEO "
+            "primary-sample records support one operational donor proxy per "
+            "uniquely reconciled specimen. Private patient identifiers are "
+            "not public, so the claim is limited to leave-one-donor-proxy-out "
+            "within these three specimens. Group-held-out results are "
+            "condition-held-out sensitivity."
         ),
         "leave_sample": (
             "Three raw sample accessions (one per condition) were uniquely "
-            "reconciled for 5,291 cells. Leave-one-sample-out fits exclude the "
-            "156 unresolved/multi-sample barcodes and test each held sample."
+            "reconciled for 5,291 cells. The official metadata audit supports "
+            "operational leave-one-donor-proxy-out fits; they exclude the "
+            "156 unresolved/multi-sample barcodes and test each held specimen."
         ),
     }
     (EXTERNAL_OUT / "metadata.json").write_text(

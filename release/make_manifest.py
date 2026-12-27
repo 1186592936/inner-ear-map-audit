@@ -63,6 +63,11 @@ SCRIPTS = [
     "build_external_luca_figure.py",
     "build_transportability_envelope.py",
     "validate_official_supplements.py",
+    "audit_luca_official_metadata.py",
+    "wp6_luca_donor_proxy_statistics.py",
+    "wp7_matched_pretraining_ablation.py",
+    "wp7_synthesize_matched_pretraining.py",
+    "build_research_outline_docx.py",
 ]
 
 TABLES = [
@@ -116,6 +121,24 @@ TABLES = [
     "work/wp3/gse207817_raw/metadata.json",
     "work/wp3/luca_external_raw/metadata.json",
     "work/wp3/hiedra_external/metadata.json",
+    "work/wp3/luca_official_metadata/luca_donor_proxy_registry.csv",
+    "work/wp3/luca_official_metadata/official_metadata_audit.json",
+    "work/wp3/luca_official_metadata/geo_biosample_provenance.csv",
+    "work/wp3/luca_official_metadata/official_document_inventory.csv",
+    "work/wp6/statistics/luca_donor_proxy/donor_proxy_cluster_registry.csv",
+    "work/wp6/statistics/luca_donor_proxy/fixed_transfer_donor_cluster_bootstrap.csv",
+    "work/wp6/statistics/luca_donor_proxy/fixed_transfer_paired_donor_cluster_bootstrap.csv",
+    "work/wp6/statistics/luca_donor_proxy/fixed_transfer_per_donor_metrics.csv",
+    "work/wp6/statistics/luca_donor_proxy/leave_one_donor_proxy_out_cluster_bootstrap.csv",
+    "work/wp6/statistics/luca_donor_proxy/leave_one_donor_proxy_out_per_donor_metrics.csv",
+    "work/wp7/matched_pretraining/enhanced/matched_pretraining_ablation_metrics.csv",
+    "work/wp7/matched_pretraining/enhanced/matched_pretraining_ablation_summary.csv",
+    "work/wp7/matched_pretraining/enhanced/label_permutation_controls.csv",
+    "work/wp7/matched_pretraining/enhanced/metadata.json",
+    "work/wp7/matched_pretraining/synthesis/matched_pretraining_paired_contrasts.csv",
+    "work/wp7/matched_pretraining/synthesis/matched_pretraining_permutation_summary.csv",
+    "work/wp7/matched_pretraining/synthesis/matched_pretraining_embedding_geometry.csv",
+    "work/wp7/matched_pretraining/synthesis/matched_pretraining_embedding_geometry_summary.csv",
     "outputs/manuscript_figures/transportability_envelope_source.csv",
 ]
 
@@ -217,8 +240,8 @@ def main():
             audit = pd.concat([audit, pd.DataFrame(critical)], ignore_index=True)
         audit.to_csv(pkg / "public_data_hashes.csv", index=False)
     meta = {
-        "release_version": "0.1.0",
-        "frozen_date": "2026-12-27",
+        "release_version": "0.1.1",
+        "frozen_date": "2026-12-28",
         "benchmark_tables": len(rows),
         "models_hashed": len(models),
         "license": "MIT for original software; GEO/gEAR data and model weights retain source terms",

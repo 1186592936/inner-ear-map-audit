@@ -100,14 +100,22 @@ HIEDRA的正式统计边界为“Geneformer与最强基线并列、scANVI接近�
 
 Luca原始UMI闸门已全部完成：5,291个唯一barcode匹配细胞中，GSE207817→Luca的HVG-logistic平衡准确率76.59%、Geneformer75.09%、scGPT79.13%、源标签训练且目标仅Unknown的长预算scANVI80.01%。scANVI Hair recall72.79%、Supporting recall87.22%；Time0/Control/Treated平衡准确率为99.31%/80.91%/73.96%。原始UMI条件下scANVI和scGPT高于HVG/Geneformer，说明预处理会改变模型家族间绝对值与排序；但所有模型在成人独立队列仍显著低于同域或反向迁移。该结果支持把raw-UMI复算作为正式敏感性分析，而不能只报告单一矩阵。
 
-Luca三个唯一可追溯原始样本上留一样本：HVG time0/control/treated为98.05%/74.98%/71.79%，GF为89.93%/73.80%/67.23%，scGPT为66.65%/76.52%/74.95%。Time0中scGPT accuracy仅39.14%、Supporting recall33.30%，尽管BA66.65%，显示其对类别不平衡与域翻转极敏感。该结果进一步支持“排名是域×预处理×readout的联合性质”。
+Luca三个唯一可追溯原始样本上留一操作型donor proxy：HVG time0/control/treated为98.05%/74.98%/71.79%，GF为89.93%/73.80%/67.23%，scGPT为66.65%/76.52%/74.95%。Time0中scGPT accuracy仅39.14%、Supporting recall33.30%，尽管BA66.65%，显示其对类别不平衡与域翻转极敏感。该结果进一步支持“排名是域×预处理×readout的联合性质”。
+
+Luca官方元数据审计现已形成可复核的donor-proxy登记表。MOESM3给出Age、Sex、Side、Hearing and Balance Assessment与Treatment；六个GEO/BioSample主记录与官方表一一对应。三个被标化分析样本的精确去标识属性为：scUntr-2（46岁，女，左，Time0）、scCtrl-1（50岁，男，右，24 h Control）、scGent-2（46岁，女，左，24 h Gentamicin）。公开文件没有私有病历号，但官方补充表、Europe PMC透明同行评审文件与GEO/BioSample主记录共同支持每个唯一匹配的patient-derived utricle对应一个操作型donor proxy；scCtrl-1由年龄和性别直接与另两者区分，scUntr-2与scGent-2是两个独立的左侧patient-derived标本、不同处理条件和不同主记录，不能解释为同一左耳的一个组织被反复采样。因此在该三项样本范围内，leave-one-deposited-specimen-out等价于leave-one-donor-proxy-out，可以正式报告“strict leave-one-donor-proxy-out”；仍不声称已获得公开私有patient ID、跨实验患者重合关系或三项以外的精确认定。
+
+3个donor-proxy cluster的20,000次配对cluster bootstrap给出较审慎的不确定性边界。固定跨队列迁移在5,291个唯一映射细胞上的pooled BA为：处理矩阵HVG-logistic 77.74%（cluster 95% CI 56.23–98.75）、Geneformer 78.91%（71.85–99.35）、scGPT 78.06%（65.60–98.58）、scANVI配置B 81.74%（77.10–98.70）；raw UMI为76.59%（71.25–98.16）、75.09%（67.19–97.56）、79.13%（71.74–99.71）和80.01%（73.96–99.31）。三个donor proxy等权、同时等价于三个condition等权的留一donor-proxy训练结果显示：处理矩阵HVG/Geneformer/scGPT为80.93%/70.06%/70.19%，raw UMI为81.61%/76.99%/72.71%，跨条件donor SD分别高达5.30–17.80个百分点。区间离散度反映真实的n=3生物单位限制，不能靠细胞级bootstrap制造更多donor精度；它强化了“外部队列存在强域边界、模型优势不普遍”的主结论。
+
+增强版匹配缩尺预训练消融已全部完成并通过完整性验收。最终不是只做两个臂的演示，而是采用同一初始化来源的三臂设计：随机初始化、真实发育内耳未标注语料掩码表达预训练、以及将每个基因跨细胞独立打乱、保留边际分布但破坏共表达关系的匹配语料。两种架构d64/d128、3个预训练seed、8个预训练epoch；下游使用GSE207817 raw-UMI 1,677细胞、5个作者细胞类别、冻结随机五折/留样本/条件方向和3个下游微调seed，分别在全标签与25%标签、8个微调epoch下完成。共18个模型-臂组合、54条冻结指标、108条微调指标、18×100次全局标签置换和30条配对cluster-bootstrap对比；所有结果有限且所有checkpoint、人体嵌入、source tables和manifest均已冻结。
+
+机制结果为条件性而非宣传性。真实语料学习使人体有效秩明显低于随机初始化和打乱语料（d64 12.90对33.92/30.60；d128 27.45对52.94/53.28），说明真实共表达结构确实改变了表示几何。但冻结迁移相对随机初始化在d64随机/留样本/条件方向为+1.05/+0.44/−0.15个百分点，d128为−0.40/+0.53/+0.95；相对匹配打乱语料为+0.20/+0.84/−0.63和−0.76/+0.26/+0.55，均不构成跨架构、跨制度稳定优势。全标签微调d64真实语料50.74%，高于随机45.97%与打乱44.59%，两项seed簇均值全为正；d128在25%标签下真实语料39.88%比打乱31.16%高8.72个百分点且3/3 seed簇为正，但比随机40.84%低0.96个百分点。其他架构-预算组合较小或方向混合。所有臂真标签seed均值BA为72.39%–77.93%，100次全局标签置换零分布均值约19.9%，最小seed-level p=0.0099，排除标签泄漏与输出坍缩。3个seed cluster的精确双侧符号翻转p最小只能达到0.25，因此论文不夸大显著性，而报告效应量、seed方向、20,000次cluster bootstrap和此分辨率边界。该实验证明“结构化预训练经历本身可测”，但不能等同于原版Geneformer/scGPT大规模预训练过程的因果分解。
 
 ## 6. 最终执行状态
 
-- 受控输入干预、功能模块审计、复合风险、常规基线、scANVI、双向迁移、成人Luca/HIEDRA独立验证、标签置换/类别平衡/胎龄聚类统计、GSE207817与Luca raw-UMI复算全部完成；
+- 受控输入干预、功能模块审计、复合风险、常规基线、scANVI、双向迁移、成人Luca/HIEDRA独立验证、标签置换/类别平衡/胎龄聚类统计、GSE207817与Luca raw-UMI复算、三方匹配缩尺预训练消融全部完成；
 - 原生上下文全参数已扩至Geneformer 200–204与scGPT 100–104各5个完整seed；完成值、SD、range和paired full−head差已写入主稿、Figure 4和source data；
 - Luca control1/control2/合并H5AD与HIEDRA完整H5AD均通过HDF5/字节数/SHA-256验证；GSE207817原始UMI tar和Luca六个rawcounts已重建并使用；
-- Nature Communications六个官方补充Excel已通过Europe PMC官方REST镜像完整取得，全部XLSX/ZIP、CRC与SHA-256验证通过；MOESM3明确给出六个scRNA样本的年龄、性别、侧别、听平衡和处理。唯一barcode匹配到scUntr-2（46岁女）、scCtrl-1（50岁男）、scGent-2（46岁女）；已据此完成严格leave-deposited-sample/donor-proxy结果并保留“官方文件没有单独patient ID，不能证明跨样本donor身份”的边界；
+- Nature Communications六个官方补充Excel已通过Europe PMC官方REST镜像完整取得，全部XLSX/ZIP、CRC与SHA-256验证通过；MOESM3明确给出六个scRNA样本的年龄、性别、侧别、听平衡和处理。唯一barcode匹配到scUntr-2（46岁女）、scCtrl-1（50岁男）、scGent-2（46岁女）；官方补充表、透明同行评审文件和GEO/BioSample记录已完成三方一致性审计，形成六个样本的donor-proxy登记表、三个纳入样本的精确去标识属性及20,000次donor-cluster bootstrap。论文只声称三项样本内的操作型strict leave-one-donor-proxy-out，不虚构公开私有patient ID或三项以外的患者重合关系；
 - GitHub登录的Zenodo账户已创建并发布真实归档记录25692987；DOI为 https://doi.org/10.5281/zenodo.25692987 ，包含benchmark tables、主稿/大纲/图和SHA256SUMS三个附件，并通过Zenodo API与DOI handle双重回读验证。
 
 ## 5. 远程发布

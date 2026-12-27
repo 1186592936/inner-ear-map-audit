@@ -3,7 +3,7 @@
   "description": "Software and frozen benchmark tables for mapping-aware representability auditing of inner-ear single-cell foundation models.",
   "upload_type": "software",
   "license": "MIT",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "creators": [
     {
       "name": "Inner-ear foundation-model benchmark contributors"

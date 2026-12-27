@@ -66,8 +66,10 @@ def main():
         ).to_dict(),
         "sample_hierarchy_note": (
             "The gEAR merged obs provides group (Time0/Control/Treated) but "
-            "no independent donor identifier; donor/sample metadata must be "
-            "resolved from the official supplement before donor-held-out claims."
+            "no private patient identifier. The separately audited official "
+            "supplement, transparent peer-review file and GEO primary-sample "
+            "records support an operational one-specimen/one-donor-proxy "
+            "mapping for the three uniquely reconciled labeled specimens."
         ),
     }
     (OUT / "metadata.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")

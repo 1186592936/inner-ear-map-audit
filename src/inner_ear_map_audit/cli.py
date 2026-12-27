@@ -50,6 +50,20 @@ def main():
         (root / "work/wp6/external_hiedra/external_transfer_metrics.csv", "independent_fetal_vestibular_external_transfer.csv"),
         (root / "work/wp6/crosslab_bidirectional/reverse_luca_to_gse207817_metrics.csv", "reverse_crosslab_transfer.csv"),
         (root / "outputs/manuscript_figures/transportability_envelope_source.csv", "transportability_envelope.csv"),
+        (root / "work/wp3/luca_official_metadata/luca_donor_proxy_registry.csv", "official_sample_metadata.csv"),
+        (root / "work/wp3/luca_official_metadata/official_metadata_audit.json", "official_metadata_audit.json"),
+        (root / "work/wp6/statistics/luca_donor_proxy/donor_proxy_cluster_registry.csv", "donor_proxy_cluster_registry.csv"),
+        (root / "work/wp6/statistics/luca_donor_proxy/fixed_transfer_donor_cluster_bootstrap.csv", "fixed_transfer_donor_cluster_bootstrap.csv"),
+        (root / "work/wp6/statistics/luca_donor_proxy/fixed_transfer_paired_donor_cluster_bootstrap.csv", "fixed_transfer_paired_donor_cluster_bootstrap.csv"),
+        (root / "work/wp6/statistics/luca_donor_proxy/leave_one_donor_proxy_out_cluster_bootstrap.csv", "leave_one_donor_proxy_out_cluster_bootstrap.csv"),
+        (root / "work/wp6/statistics/luca_donor_proxy/leave_one_donor_proxy_out_per_donor_metrics.csv", "leave_one_donor_proxy_out_per_donor_metrics.csv"),
+        (root / "work/wp7/matched_pretraining/enhanced/matched_pretraining_ablation_metrics.csv", "matched_pretraining_ablation_metrics.csv"),
+        (root / "work/wp7/matched_pretraining/enhanced/matched_pretraining_ablation_summary.csv", "matched_pretraining_ablation_summary.csv"),
+        (root / "work/wp7/matched_pretraining/enhanced/label_permutation_controls.csv", "matched_pretraining_label_permutation_controls.csv"),
+        (root / "work/wp7/matched_pretraining/synthesis/matched_pretraining_paired_contrasts.csv", "matched_pretraining_paired_contrasts.csv"),
+        (root / "work/wp7/matched_pretraining/synthesis/matched_pretraining_permutation_summary.csv", "matched_pretraining_permutation_summary.csv"),
+        (root / "work/wp7/matched_pretraining/synthesis/matched_pretraining_embedding_geometry.csv", "matched_pretraining_embedding_geometry.csv"),
+        (root / "work/wp7/matched_pretraining/synthesis/matched_pretraining_embedding_geometry_summary.csv", "matched_pretraining_embedding_geometry_summary.csv"),
     ]
     risk_signals = [
         (root / "work/wp6/risk_score/composite_risk_validation_metrics.csv", "composite_risk_validation_metrics.csv"),
@@ -59,8 +73,8 @@ def main():
         presence[name] = copy_if(path, out, name)
     report = {
         "software": "inner-ear-map-audit",
-        "version": "0.1.0",
-        "reporting_standard_version": "0.1.0",
+        "version": "0.1.1",
+        "reporting_standard_version": "0.1.1",
         "root": str(root),
         "files_present": presence,
         "required_fields": {
@@ -76,6 +90,8 @@ def main():
             "Native-context and short-context training results must not be pooled.",
             "Fixed-weight input perturbations identify sensitivity to the audited input construction, not the causal effect of pretraining.",
             "Multiple-mapping policies estimate different scientific targets and are not data-cleaning errors.",
+            "Luca donor proxies are audited de-identified operational units for three specimens, not private medical-record identifiers or claims of linkage beyond those specimens.",
+            "The matched three-arm pretraining experiment is a miniature mechanism-controlled causal ablation, not a causal decomposition of Geneformer or scGPT pretraining.",
         ],
         "primary_outcomes": [
             "expression-weighted visibility",
@@ -126,6 +142,8 @@ def main():
         "## Decision boundary",
         "",
         "No universal usable/unusable threshold is produced. Review the copied CSV tables and JSON warnings.",
+        "",
+        "The Luca metadata are de-identified specimen-level operational donor proxies. Private medical-record identifiers are neither required nor published. The matched pretraining experiment is a three-arm miniature mechanism analysis and is reported separately from fixed-weight input interventions and from full Geneformer/scGPT pretraining.",
         "",
         "## Reproduction contract",
         "",

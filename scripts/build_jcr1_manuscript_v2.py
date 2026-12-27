@@ -318,7 +318,10 @@ def build():
         "human tissue and organoid domains was strongly directional. Native-context full-parameter training, rather "
         "than short-context extrapolation, yielded balanced accuracies of 92.16% for Geneformer across five seeds with 4,096-token "
         "context and 86.79% for scGPT with 1,200-token context. Paired comparisons showed a stable gain from full "
-        "mean adaptation gain for scGPT (+4.59 percentage points) and Geneformer (+1.09), with larger between-seed variance for Geneformer. A global invisible-expression "
+        "parameter adaptation of +4.59 percentage points for scGPT and a more variable mean gain of +1.09 for "
+        "Geneformer. In a matched miniature three-arm pretraining ablation, real inner-ear co-expression compressed "
+        "the learned representational geometry and improved selected supervised-adaptation contrasts relative to a "
+        "shuffled corpus, but frozen-transfer gains were small and architecture-dependent. A global invisible-expression "
         "fraction was not a calibrated predictor of individual prediction errors, and strict single-orthologue mapping "
         "preferentially depleted maturation, developmental-transcription-factor and synapse/ion-channel modules even "
         "though global hair-cell loss was modest. In an independent author-labelled adult human utricle cohort, "
@@ -337,7 +340,9 @@ def build():
         "the selected identifier and orthology resource determines the global expression-visible set, while residual "
         "vocabulary exclusion after a unique mapping is comparatively small. The benchmark further separates "
         "representability, frozen-embedding label transfer, supervised head training and native-context full-model "
-        "adaptation. It provides reusable data, figures, source tables and reporting rules for inner-ear studies "
+        "adaptation, and adds a matched miniature pretraining ablation showing that structured expression "
+        "co-variation changes representation without guaranteeing universal transfer gains. It provides reusable "
+        "data, figures, source tables and reporting rules for inner-ear studies "
         "without converting uncalibrated cell-level visibility fractions into universal thresholds.",
     )
     page_break(doc)
@@ -789,12 +794,19 @@ def build():
         "in Treated cells; the corresponding scANVI value was 84.79% (Figure 3b). To bound sample-specific dependence, we reconciled cell barcodes against "
         "the six deposited raw-count files. Unique barcode membership assigned 5,291 cells to the deposited "
         "time0_2, control_1 and treated_2 sample accessions; 154 cells lacked a unique match and were excluded "
-        "from held-sample fitting. In leave-one-deposited-sample-out evaluation, the treated sample remained "
+        "from held-sample fitting. In operational leave-one-donor-proxy-out evaluation, the treated sample remained "
         "most difficult: balanced accuracy was 73.33% for HVG-logistic, 49.96% for Geneformer and 58.27% for "
-        "scGPT, with Geneformer Hair recall of zero (Figure 3c). These are externally author-labelled, "
-        "independent-laboratory results, but the gEAR merged observation table does not expose a donor ID "
-        "separate from condition; we therefore do not convert the three sample accessions into a broader "
-        "donor-level generalization claim."
+        "scGPT, with Geneformer Hair recall of zero (Figure 3c). We reconciled the public provenance rather "
+        "than guessing a donor key: the six official Nature Communications supplementary workbooks were "
+        "validated, and the official patient table, transparent peer-review file and GEO/BioSample primary "
+        "records jointly identify one patient-derived utricle for each uniquely reconciled accession. The "
+        "three analyzed specimens were scUntr-2 (age 46, female, left, Time0), scCtrl-1 (age 50, male, right, "
+        "24 h control) and scGent-2 (age 46, female, left, 24 h gentamicin). scCtrl-1 differs directly on age "
+        "and sex; the two 46-year-old female specimens are distinct official left-side patient-derived "
+        "utricles under different biological conditions, not repeat sampling of one organ. We therefore "
+        "report strict leave-one-donor-proxy-out within these three specimens. The public files do not expose "
+        "a private medical-record identifier or support linkage beyond these specimens, so this operational "
+        "key is not presented as a population donor identifier."
     )
     para(
         doc,
@@ -806,7 +818,14 @@ def build():
         "equalizing Hair and Supporting counts within each external condition, frozen predictions retained "
         "balanced accuracy 80.53% (HVG-logistic), 81.80% (Geneformer), 80.53% (scGPT) and 84.15% (scANVI). "
         "Positive transfer was therefore not an artefact of the class ratio, while target treatment/sample "
-        "composition remained the dominant boundary."
+        "composition remained the dominant boundary. A 20,000-replicate paired donor-cluster bootstrap, which "
+        "resampled the three biological units rather than cells, gave wide but coherent uncertainty: on the "
+        "5,291 uniquely reconciled processed cells, pooled balanced accuracy was 77.74% (95% interval "
+        "56.23–98.75) for HVG-logistic, 78.91% (71.85–99.35) for Geneformer, 78.06% (65.60–98.58) for scGPT "
+        "and 81.74% (77.10–98.70) for scANVI; raw-UMI values were 76.59%, 75.09%, 79.13% and 80.01%, "
+        "respectively. Leave-one-donor-proxy-out donor-macro balanced accuracy was 80.93%, 70.06% and 70.19% "
+        "on processed data and 81.61%, 76.99% and 72.71% on raw UMI for HVG-logistic, Geneformer and scGPT. "
+        "The breadth of these intervals quantifies, rather than hides, the limited donor count."
     )
     para(
         doc,
@@ -831,12 +850,71 @@ def build():
         "are trained on GSE207817 coarse labels and evaluated without target-label fitting on 5,447 author-"
         "labelled cells from the Luca/Dabdoub merged object. The scANVI baseline uses source labels only and "
         "treats target expression as Unknown. (b) External balanced accuracy within Time0, "
-        "Control and Treated strata. (c) Leave-one-deposited-sample-out balanced accuracy for the three sample "
+        "Control and Treated strata. (c) Operational leave-one-donor-proxy-out balanced accuracy for the three sample "
         "accessions uniquely reconciled from raw-count barcodes; 156 unmatched or multi-sample barcodes are "
-        "excluded from these fits. scANVI was not evaluated in this leave-sample analysis because its source-to-"
-        "target reference mapping was the prespecified external comparator. Target labels were never used for the source-to-target comparisons in a,b. "
-        "Hair and Supporting denote author-label coarse mappings; cells are prediction units and sample "
-        "accessions are reported as the available external sampling hierarchy.",
+        "excluded from these fits. The six European PMC official supplementary workbooks passed CRC/SHA-256 and "
+        "author sample metadata identified the three uniquely matched samples as scUntr-2 (age 46, female, left), "
+        "scCtrl-1 (age 50, male, right) and scGent-2 (age 46, female, left). The official supplement, transparent "
+        "peer-review record and GEO/BioSample primary records support one distinct operational donor proxy per "
+        "specimen within this three-specimen analysis. scANVI was not evaluated in this leave-donor-proxy refit "
+        "analysis because its source-to-target reference mapping was the prespecified external comparator. "
+        "Target labels were never used for the source-to-target comparisons in a,b. "
+        "Hair and Supporting denote author-label coarse mappings; cells are prediction units and the three "
+        "donor proxies are the biological resampling units.",
+    )
+    para(
+        doc,
+        "A final mechanism experiment asked whether structured expression co-variation during pretraining, rather "
+        "than additional optimization steps alone, changes transfer. We trained a deliberately small two-layer "
+        "expression transformer under three matched arms: random initialization, masked-expression pretraining on "
+        "unlabeled developing mouse cochlear cells, and identical pretraining on a matched corpus in which every "
+        "gene was shuffled independently across cells. The latter preserved marginal expression and the exact "
+        "training budget while destroying gene–gene co-expression. Architecture, tokenizer, parameter count, "
+        "optimizer, sequence length, seeds and downstream data were matched. Real-corpus pretraining compressed "
+        "the human embedding geometry towards lower effective rank (d64: 12.90 versus 33.92 for random "
+        "initialization and 30.60 for the shuffled corpus; d128: 27.45 versus 52.94 and 53.28), showing that the "
+        "three arms learned measurably different representations."
+    )
+    para(
+        doc,
+        "Frozen transfer nevertheless showed small and architecture-dependent effects. For d64, real pretraining "
+        "minus random initialization was +1.05 percentage points under random-cell evaluation, +0.44 under "
+        "leave-one-sample evaluation and −0.15 under condition-direction evaluation; for d128 the corresponding "
+        "contrasts were −0.40, +0.53 and +0.95 points. Against the shuffled-corpus arm, the same six contrasts "
+        "were +0.20, +0.84, −0.63, −0.76, +0.26 and +0.55 points. Full supervised adaptation produced a larger "
+        "but still conditional pattern. With all labels and d64, real-corpus pretraining reached 50.74% balanced "
+        "accuracy versus 45.97% for random initialization and 44.59% for the shuffled corpus; all three pretraining-"
+        "seed contrasts were positive for both comparisons (+4.77 and +6.15 points on average). With only 25% of "
+        "labels and d128, real-corpus pretraining exceeded the shuffled corpus by 8.72 points in all three seed "
+        "clusters, but did not exceed random initialization (−0.96 points). The other architecture–budget "
+        "combinations were smaller or directionally mixed (Extended Data Figure 7)."
+    )
+    para(
+        doc,
+        "Every arm retained strong task signal under the true labels, with seed-averaged five-fold balanced "
+        "accuracy 72.39–77.93% across arms and architectures, whereas 100 global label permutations produced "
+        "null means near 19.9% and a minimum "
+        "seed-level p value of 0.0099; the result was therefore not a label-leakage or collapsed-output artefact. "
+        "A 20,000-replicate donor-like cluster bootstrap over the three pretraining seeds quantified uncertainty, "
+        "but an exact two-sided sign-flip test cannot fall below 0.25 with three clusters. The appropriate "
+        "conclusion is mechanistic rather than promotional: matched inner-ear pretraining induces structured "
+        "representational compression and can stabilise some low-label or small-architecture adaptation regimes, "
+        "but it does not create a universal frozen-transfer advantage. This miniature experiment does not "
+        "retrain or causally decompose Geneformer or scGPT."
+    )
+    add_figure(
+        doc,
+        EXT / "extended_matched_pretraining_ablation.png",
+        "Extended Data Figure 7. Matched miniature pretraining ablation. (a) Masked-expression training "
+        "trajectories for real and marginals-preserving shuffled inner-ear corpora (mean and s.d. across three "
+        "pretraining seeds; log scale). (b) Frozen-head balanced accuracy under random-cell, leave-one-sample "
+        "and directed condition evaluation. (c) Balanced accuracy after full supervised adaptation with all "
+        "labels or 25% of labels; bars and error bars show mean and s.d. across paired pretraining, fine-tuning "
+        "and split seeds. (d) True-label performance compared with the distribution of 100 global label "
+        "permutations for each model. The three arms share architecture, tokenizer, parameter count, optimizer, "
+        "pretraining step budget and seed. This is a miniature mechanism-controlled causal experiment, not a "
+        "causal decomposition of full Geneformer or scGPT pretraining. Source tables and the complete seed-level "
+        "manifest are released with the benchmark.",
     )
 
     doc.add_heading("3. Discussion", level=1)
@@ -880,8 +958,11 @@ def build():
         "remains fixed. The native full-parameter experiments then ask whether updating the model changes the same "
         "task. scGPT exhibited a consistent paired gain, whereas Geneformer did not. This difference is plausible "
         "given model-specific pretraining corpora, input formats, pooling and sensitivity to learning rate, but the "
-        "present design cannot identify which component causes it. A fair architectural ablation would require "
-        "matched tokenizers, layers, normalization and pretraining data, which were not available."
+        "present design cannot identify which component causes it. Our matched miniature ablation shows that "
+        "structured inner-ear pretraining can change representational geometry and some low-label adaptation "
+        "regimes, yet its frozen-transfer effect is architecture-dependent and inconsistent across domains. This "
+        "supports a conditional mechanism while leaving full-scale matched pretraining of the original "
+        "Geneformer and scGPT families outside the present experiment."
     )
     para(
         doc,
@@ -908,7 +989,7 @@ def build():
     )
     bullet(
         doc,
-        "One checkpoint per foundation-model family was evaluated. The observed differences combine vocabulary, tokenization, context, architecture, pretraining corpus and pooling and do not identify a single causal factor.",
+        "One checkpoint per foundation-model family was evaluated. The observed differences combine vocabulary, tokenization, context, architecture, pretraining corpus and pooling and do not identify a single causal factor. The matched three-arm experiment uses small re-trained transformers and therefore tests a miniature mechanism, not the original pretraining processes.",
     )
     bullet(
         doc,
@@ -932,8 +1013,9 @@ def build():
         "visibility, that human label transfer depends strongly on sample and domain direction, and that native-context "
         "full adaptation has model-specific marginal value. A global representability fraction is useful for systemic "
         "auditing but is not a calibrated predictor of individual errors. These conclusions support a transparent "
-        "audit resource and label-transfer benchmark, with causal tokenizer effects, independent prospective cohorts "
-        "and controlled pretraining perturbations remaining distinct targets for future studies."
+        "audit resource and label-transfer benchmark. Fixed-weight input interventions and the matched miniature "
+        "pretraining experiment are reported as distinct estimands; full-scale matched pretraining of the original "
+        "foundation-model families remains a separate target."
     )
 
     doc.add_heading("5. Methods", level=1)
@@ -1075,6 +1157,19 @@ def build():
         "cross-domain schemes. The main text reports balanced logistic results; KNN results were retained as a "
         "classifier sensitivity analysis."
     )
+    para(
+        doc,
+        "For the Luca adult-utricle validation, we audited metadata at specimen resolution before any "
+        "donor-level wording. All six official supplementary workbooks were CRC-checked and hashed. The "
+        "official patient table supplied age, sex, side, hearing/balance assessment and treatment for each "
+        "patient-derived scRNA specimen; GEO/BioSample primary records supplied its accession and biological "
+        "replicate. Transparent peer review confirmed that bulk and single-cell experiments used different "
+        "donors and that control and gentamicin tissues were additional patient-derived utricles. The three "
+        "barcode-reconciled analytical units were distinct under these audited records, so each sample ID was "
+        "used as an operational donor proxy. The public records do not contain a private medical-record "
+        "number; claims were consequently limited to strict leave-one-donor-proxy-out and donor-cluster "
+        "resampling within the three analyzed specimens."
+    )
 
     doc.add_heading("5.7 Native-context supervised adaptation", level=2)
     para(
@@ -1112,7 +1207,43 @@ def build():
         "restricted to the same seeds used by the full-parameter runs."
     )
 
-    doc.add_heading("5.8 Exploratory representability–correctness association", level=2)
+    doc.add_heading("5.8 Matched miniature pretraining ablation", level=2)
+    para(
+        doc,
+        "This experiment was designed as a mechanism-controlled causal miniature, not as a replacement for "
+        "Geneformer or scGPT pretraining. The unlabeled corpus comprised four developmental mouse cochlear stages "
+        "from GSE137299. We selected the top 2,000 variable genes at P1 after one-to-one NCBI mouse–human symbol "
+        "mapping to genes present in the human matrix. Each cell was represented by its highest-expressed "
+        "non-zero genes up to 128 tokens, with gene identity, log-normalized expression and padding mask. Each "
+        "architecture used two Transformer encoder layers, four heads for d64 or eight heads for d128, "
+        "feed-forward width 2d, dropout 0.1, and 2,002 embeddings for 2,000 genes plus padding and masking. "
+        "The three arms for every pretraining seed were random initialization, real-corpus pretraining and "
+        "shuffled-corpus pretraining from the same initialization."
+    )
+    para(
+        doc,
+        "The shuffled corpus permuted each gene independently across cells, preserving each gene's marginal "
+        "distribution while destroying cross-gene covariance and co-expression. Real and shuffled models received "
+        "the same shape, optimizer, learning rate 3×10⁻⁴, weight decay 0.01, batch size 128, eight epochs, 20% "
+        "masked-token rate and mean-squared-error objective. Pretraining seeds were 11, 12 and 13. Human "
+        "evaluation used the raw-UMI GSE207817 object of 1,677 cells, five author cell classes, three fixed "
+        "fine-tuning seeds (500–502), two label budgets (all labels or 25% per class), and an eight-epoch "
+        "fine-tuning budget. Fine-tuning used AdamW at 1×10⁻⁴, batch size 64, class-weighted cross-entropy and "
+        "a new linear head. Random-cell stratified five-fold, leave-one-sample and directed condition evaluation "
+        "were kept separate from stochastic 70/30 adaptation splits."
+    )
+    para(
+        doc,
+        "Representation geometry was summarized by the entropy effective rank of centered human embeddings. "
+        "Statistical pairing held pretraining seed fixed across arms. For each regime and architecture, "
+        "cluster means were formed over pretraining seeds, downstream seeds were retained within their "
+        "corresponding cluster, and 20,000 percentile cluster bootstraps were computed. Exact two-sided "
+        "sign-flip tests over three clusters have a minimum possible p value of 0.25 and were reported only "
+        "with that stated resolution. One hundred global label permutations per trained model assessed label "
+        "specificity. All values, embeddings, checkpoints, paired contrasts and source data were retained."
+    )
+
+    doc.add_heading("5.9 Exploratory representability–correctness association", level=2)
     para(
         doc,
         "For each cell, invisible-expression fraction was one minus expression-weighted visibility under the mapping. "
@@ -1122,7 +1253,7 @@ def build():
         "to test calibration and direction across datasets, not to estimate a causal effect."
     )
 
-    doc.add_heading("5.9 Software, reproducibility and compute", level=2)
+    doc.add_heading("5.10 Software, reproducibility and compute", level=2)
     para(
         doc,
         "Analyses used Python with scikit-learn, SciPy, pandas, Scanpy and PyTorch; plotting used Matplotlib [15]. "
