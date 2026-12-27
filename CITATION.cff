@@ -7,3 +7,6 @@ date-released: 2026-12-26
 authors:
   - name: "Inner-ear foundation-model benchmark contributors"
 repository-code: "https://github.com/1186592936/inner-ear-map-audit"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25692987"

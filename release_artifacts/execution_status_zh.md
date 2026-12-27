@@ -107,8 +107,8 @@ Luca三个唯一可追溯原始样本上留一样本：HVG time0/control/treated
 - 受控输入干预、功能模块审计、复合风险、常规基线、scANVI、双向迁移、成人Luca/HIEDRA独立验证、标签置换/类别平衡/胎龄聚类统计、GSE207817与Luca raw-UMI复算全部完成；
 - 原生上下文全参数已扩至Geneformer 200–204与scGPT 100–104各5个完整seed；完成值、SD、range和paired full−head差已写入主稿、Figure 4和source data；
 - Luca control1/control2/合并H5AD与HIEDRA完整H5AD均通过HDF5/字节数/SHA-256验证；GSE207817原始UMI tar和Luca六个rawcounts已重建并使用；
-- Nature Communications官方补充表：Springer后端连续多轮全天503；GitHub Actions已记录每轮300次失败尝试并自动重启。该外部服务失败不用于推断donor信息，也不伪造Excel或DOI；
-- Zenodo尚缺实际授权令牌，未创建记录或伪造DOI。
+- Nature Communications六个官方补充Excel已通过Europe PMC官方REST镜像完整取得，全部XLSX/ZIP、CRC与SHA-256验证通过；MOESM3明确给出六个scRNA样本的年龄、性别、侧别、听平衡和处理。唯一barcode匹配到scUntr-2（46岁女）、scCtrl-1（50岁男）、scGent-2（46岁女）；已据此完成严格leave-deposited-sample/donor-proxy结果并保留“官方文件没有单独patient ID，不能证明跨样本donor身份”的边界；
+- GitHub登录的Zenodo账户已创建并发布真实归档记录25692987；DOI为 https://doi.org/10.5281/zenodo.25692987 ，包含benchmark tables、主稿/大纲/图和SHA256SUMS三个附件，并通过Zenodo API与DOI handle双重回读验证。
 
 ## 5. 远程发布
 

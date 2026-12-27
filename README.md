@@ -48,4 +48,4 @@ Original software is MIT licensed. GEO/gEAR datasets and Geneformer/scGPT checkp
 
 ## Archival release
 
-Run `release/make_manifest.py` to regenerate SHA-256 manifests. The public repository is <https://github.com/1186592936/inner-ear-map-audit>. A Zenodo DOI is added only after the archival record is actually created; no DOI is fabricated by this package.
+Run `release/make_manifest.py` to regenerate SHA-256 manifests. The public repository is <https://github.com/1186592936/inner-ear-map-audit> and the archived v0.1.0 software release is available at <https://doi.org/10.5281/zenodo.25692987>.
