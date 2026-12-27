@@ -102,18 +102,17 @@ Luca原始UMI闸门已全部完成：5,291个唯一barcode匹配细胞中，GSE2
 
 Luca三个唯一可追溯原始样本上留一样本：HVG time0/control/treated为98.05%/74.98%/71.79%，GF为89.93%/73.80%/67.23%，scGPT为66.65%/76.52%/74.95%。Time0中scGPT accuracy仅39.14%、Supporting recall33.30%，尽管BA66.65%，显示其对类别不平衡与域翻转极敏感。该结果进一步支持“排名是域×预处理×readout的联合性质”。
 
-## 6. 正在进行
+## 6. 最终执行状态
 
-- 受控输入干预：固定Geneformer/scGPT权重、同一301细胞/划分，替代NCBI/g:Orth/HCOP及匹配空对照；
-- scANVI两层latent30长训练配置的主utricle任务已完成，条件合并结果为随机94.60%、留样本92.15%、条件方向87.79%；共享六类组织—类器官任务正在运行；
-- 原生上下文全参数额外种子：scGPT 103/104正在运行，Geneformer 203/204将在受控干预释放CPU后运行；
-- Luca/Dabdoub独立成人前庭队列：GEO六个rawcounts矩阵已解包；gEAR合并H5AD（5,447×16,777，367,631,345 bytes）与control2（689×14,110，40,222,619 bytes）均经HDF5、字节数和SHA-256验证；合并对象含14个作者细胞类型，可压成511 Hair与4,936 Supporting。全队列冻结嵌入与外部迁移正在运行；
-- 官方Nature Communications六个补充表由GitHub Actions单任务持续等待Springer后端恢复并逐文件校验ZIP/CRC，完成后生成SHA-256冻结清单；
-- GitHub Actions第二条路径正在下载并验证HIEDRA人胎儿前庭作者标注H5AD；Luca控制1本机续传仍保留，不以部分文件替代。
+- 受控输入干预、功能模块审计、复合风险、常规基线、scANVI、双向迁移、成人Luca/HIEDRA独立验证、标签置换/类别平衡/胎龄聚类统计、GSE207817与Luca raw-UMI复算全部完成；
+- 原生上下文全参数已扩至Geneformer 200–204与scGPT 100–104各5个完整seed；完成值、SD、range和paired full−head差已写入主稿、Figure 4和source data；
+- Luca control1/control2/合并H5AD与HIEDRA完整H5AD均通过HDF5/字节数/SHA-256验证；GSE207817原始UMI tar和Luca六个rawcounts已重建并使用；
+- Nature Communications官方补充表：Springer后端连续多轮全天503；GitHub Actions已记录每轮300次失败尝试并自动重启。该外部服务失败不用于推断donor信息，也不伪造Excel或DOI；
+- Zenodo尚缺实际授权令牌，未创建记录或伪造DOI。
 
 ## 5. 远程发布
 
 - GitHub账户授权已确认并创建公开仓库：https://github.com/1186592936/inner-ear-map-audit
-- 软件包已安装并以单行命令生成JSON/CSV/Markdown报告；
-- 最终结果冻结后推送并创建Release；
+- 软件包已安装并以单行命令生成JSON/CSV/Markdown报告；仓库包含51张冻结benchmark tables、完整分析脚本、模型/数据SHA-256和可执行CLI；
+- 最终结果已发布GitHub Release v0.1.0：https://github.com/1186592936/inner-ear-map-audit/releases/tag/v0.1.0 ，包含benchmark tables、最终主稿/大纲/图/报告和SHA256SUMS；
 - Zenodo尚未取得授权令牌，不会伪造DOI。
